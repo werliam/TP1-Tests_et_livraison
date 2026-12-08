@@ -120,7 +120,7 @@ Tout nombre invalide devient intrinsèquement un rabais invalide, donc nous pouv
 De plus, le R3 est impossible puisqu'un nombre négatif ne peut pas être supérieur au sous-total.
 
 | Conditions | R1 | R2 | R3 | R4 |
-|---|:---:|:---:|:---:|
+|---|:---:|:---:|:---:|:---:|
 | C1 | V | V | V | F |
 | C2 | V | V | F | — |
 | C3 | V | F | — | — |
