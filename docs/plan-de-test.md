@@ -1,37 +1,63 @@
-Plan de test - Climbly
+# Plan de test — Climbly
 
-Règle de métier #1 -  Validation de la quantité
+## Règle métier #1 — Validation de la quantité
 
-1. Le partitionnement en classes d'équivalence.
-   - CE-01    Quantité inférieure à 1                  ex: 0            invalide
-   - CE-02    Quantité comprise entre 1 et 10          ex: 5            valide
-   - CE-03    Quantité supérieure à 10                 ex: 15           invalide
-   - CE-04    Quantité non entière                     ex: 2.5          invalide
-   - CE-05    Quantité qui n'est pas un nombre         ex: "abc"        invalide
- 
-3. L'analyse des valeurs limites.
-   - BLB   : 0
-   - LB    : 1
-   - UB    : 10
-   - AUB   : 11 
+### 1. Partitionnement en classes d'équivalence
 
-5. Les tables de décision.
+| Identifiant | Classe d'équivalence | Exemple | Validité |
+|---|---|---|---|
+| CE-01 | Quantité inférieure à 1 | `0` | Invalide |
+| CE-02 | Quantité comprise entre 1 et 10 | `5` | Valide |
+| CE-03 | Quantité supérieure à 10 | `15` | Invalide |
+| CE-04 | Quantité non entière | `2.5` | Invalide |
+| CE-05 | Quantité qui n'est pas un nombre | `"abc"` | Invalide |
 
-    C1 - produit existant
-    C2 - quantité valide
+### 2. Analyse des valeurs limites
 
-                R1        R2        R3        R4                              R1        R2        R3        
-    C1          V         V         F         F        ->         C1          V         V         F         
-    C2          V         F         V         F                   C2          V         F         -        
+| Type de limite | Valeur |
+|---|---:|
+| BLB | 0 |
+| LB | 1 |
+| UB | 10 |
+| AUB | 11 |
 
-    actions:
-       1. Ajouter au panier
-       2. Produit introuvable
-       3. Quantité invalide
- 
-Donc nous avons trois cas de test distincts:
+### 3. Tables de décision
 
-Cas                Règle            Produit existant            Quantité            Résultat
-Cas #1             R1               Oui                         5                   Ajout réussi
-Cas #2             R2               Oui                         11                  Quantité invalide
-Cas #3             R3               Non                         5                   Produit introuvable
+#### 3.1. Conditions
+
+| Identifiant | Condition |
+|---|---|
+| C1 | Produit existant |
+| C2 | Quantité valide |
+
+#### 3.2. Actions
+
+| Identifiant | Action |
+|---|---|
+| A1 | Ajouter au panier |
+| A2 | Produit introuvable |
+| A3 | Quantité invalide |
+
+#### 3.3. Table de décision complète
+
+| Conditions | R1 | R2 | R3 | R4 |
+|---|:---:|:---:|:---:|:---:|
+| C1 | V | V | F | F |
+| C2 | V | F | V | F |
+
+#### 3.4. Table de décision simplifiée
+
+| Conditions | R1 | R2 | R3 |
+|---|:---:|:---:|:---:|
+| C1 | V | V | F |
+| C2 | V | F | — |
+
+### 4. Cas de tests
+
+Nous avons donc trois cas de tests distincts :
+
+| Identifiant | Règle | Produit existant | Quantité | Résultat attendu |
+|---|:---:|:---:|---:|---|
+| Cas #1 | R1 | Oui | 5 | Ajout réussi |
+| Cas #2 | R2 | Oui | 11 | Quantité invalide |
+| Cas #3 | R3 | Non | 5 | Produit introuvable |
