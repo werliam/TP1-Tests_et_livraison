@@ -135,3 +135,27 @@ Nous avons donc trois cas de tests distincts :
 | Cas #2 | R2 | 100$ | 25$ | Total de 75$ |
 | Cas #3 | R3 | 100$ | -10$ | Rabais invalide |
 | Cas #4 | R4 | 100$ | "abc" | Rabais invalide |
+
+
+
+## Comment lire les tableaux
+
+| Code | Signification | Exemple dans le panier |
+|---|---|---|
+| `CE` | Classe d’équivalence. Groupe de valeurs traitées de la même façon. | Les quantités entières de `1` à `10` sont acceptées. |
+| `BLB` | Juste sous le minimum | `0` |
+| `LB` | Minimum | `1` |
+| `UB` | Maximum | `10` |
+| `AUB` | Juste au-dessus du maximum | `11` |
+| `C` | Condition à vérifier | `C1` demande si le produit existe. |
+| `A` | Action ou résultat possible | `A2` correspond à « Produit introuvable ». |
+| `R` | Règle de décision. Une combinaison de conditions. | Dans la table simplifiée, `R3` donne « Produit introuvable » peu importe la quantité. |
+| `V` / `F` | Vrai / Faux | `C1 = F` signifie que le produit n’existe pas. |
+| `—` | La condition ne change pas le résultat. | Dans `R3`, `C2 = —` signifie que la validité de la quantité n’a pas d’importance. |
+
+| Syntaxe Markdown | Rôle |
+|---|---|
+| `\|` | Sépare les colonnes. |
+| `---` | Sépare les titres des données. |
+| `---:` | Aligne le contenu à droite. |
+| `:---:` | Centre le contenu. |
