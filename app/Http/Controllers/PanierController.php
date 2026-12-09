@@ -8,13 +8,15 @@ use App\Models\Coupon;
 
 class PanierController extends Controller
 {
-    public function index(){
+    public function index()
+    {
         return view('Panier');
     }
 
-    public function ajouter(Request $request, $id){
+    public function ajouter(Request $request, $id)
+    {
         $request->validate([
-            'quantite' => 'required|integer|min:1',
+            'quantite' => 'required|integer|min:1|max:10',
         ]);
 
         $produit = Produit::findOrFail($id);
@@ -22,9 +24,9 @@ class PanierController extends Controller
         $panier = session()->get('panier', []);
         $quantiteDemandee = $request->input('quantite');
 
-        if(isset($panier[$id])){
+        if (isset($panier[$id])) {
             $panier[$id]['quantite'] += $quantiteDemandee;
-        }else{
+        } else {
             $panier[$id] = [
                 "nom" => $produit->nom,
                 "quantite" => $quantiteDemandee,
@@ -39,10 +41,11 @@ class PanierController extends Controller
         return redirect()->back();
     }
 
-    public function supprimer($id){
+    public function supprimer($id)
+    {
         $panier = session()->get('panier', []);
 
-        if(isset($panier[$id])){
+        if (isset($panier[$id])) {
             unset($panier[$id]);
             session()->put('panier', $panier);
         }
@@ -51,19 +54,20 @@ class PanierController extends Controller
         return redirect()->route('panier');
     }
 
-    public function appliquerCoupon(Request $request){
+    public function appliquerCoupon(Request $request)
+    {
         $request->validate([
             'code' => 'required|string',
         ]);
         $coupon = Coupon::where('code', $request->input('code'))
-            ->where('date_expiration','>=',today()->toDateString())
+            ->where('date_expiration', '>=', today()->toDateString())
             ->first();
 
         if (!$coupon) {
             return redirect()->route('panier')->with('error', 'Code promo invalide ou expiré.');
         }
         session()->put('coupon', $coupon->id);
-        return redirect()->route('panier')->with('success','code promo applique');
+        return redirect()->route('panier')->with('success', 'code promo applique');
     }
 
 

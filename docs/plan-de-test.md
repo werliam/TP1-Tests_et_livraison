@@ -4,6 +4,8 @@
 
 ### 1. Partitionnement en classes d'équivalence
 
+#### panier
+
 | Identifiant | Classe d'équivalence | Exemple | Validité |
 |---|---|---|---|
 | CE-01 | Quantité inférieure à 1 | `0` | Invalide |
