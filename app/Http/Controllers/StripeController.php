@@ -43,7 +43,7 @@ class StripeController extends Controller
                 'cancel_url'  => route('stripe.annuler'),
         ];
 
-        $coupon = Coupon::find(session('coupon'));
+        $coupon = session('coupon') ? Coupon::find(session('coupon')) : null;
         if ($coupon) {
             $stripeCoupon = \Stripe\Coupon::create([
                 'amount_off' => (int) round($coupon->calculerRabais($total) * 100),
@@ -54,9 +54,14 @@ class StripeController extends Controller
             $params['discounts'] = [['coupon' => $stripeCoupon->id]];
         }
 
-        $checkoutSession = StripeSession::create($params);
+        $checkoutSession = $this->creerSessionStripe($params);
 
         return redirect()->away($checkoutSession->url);
+    }
+
+    protected function creerSessionStripe($params)
+    {
+        return StripeSession::create($params);
     }
 
 

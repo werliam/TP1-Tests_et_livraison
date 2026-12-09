@@ -13,13 +13,18 @@ class PanierController extends Controller
         return view('Panier');
     }
 
+    protected function trouverProduit($id)
+    {
+        return Produit::findOrFail($id);
+    }
+
     public function ajouter(Request $request, $id)
     {
         $request->validate([
             'quantite' => 'required|integer|min:1|max:10',
         ]);
 
-        $produit = Produit::findOrFail($id);
+        $produit = $this->trouverProduit($id);
 
         $panier = session()->get('panier', []);
         $quantiteDemandee = $request->input('quantite');
