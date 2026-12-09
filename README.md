@@ -4,7 +4,7 @@
 
 Climbly est une boutique en ligne qui vend des produits d'escalade. L'application permet de consulter un catalogue de produits, de gérer un panier, d'appliquer des coupons de rabais, d'effectuer des paiements avec Stripe et de consulter son historique de commandes.
 
-Dans le cadre de ce cours, ce projet est plus précisément utiliser pour la mise en place de tests.
+Dans le cadre de ce cours, ce projet est plus précisément utilisé pour la mise en place de tests.
 
 ## Technologies utilisées
 
