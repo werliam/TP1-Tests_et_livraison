@@ -55,6 +55,16 @@ composer run dev
 
 ## Exécution des tests
 
+Les tests sont réalisés avec Pest qui est construit sur PhpUnit.
+
+Configurez Pest en allant dans files->Settings->PHP->Test Frameworks et ajouter un Framework avec ces valeurs:
+
+Paramètre	            Valeur
+Test Framework	        Pest by Local Interpreter
+CLI Interpreter	        PHP Herd
+Path to Pest	        vendor/bin/pest
+Configuration file	    phpunit.xml
+
 ### Exécuter uniquement les tests unitaires
 
 ```bash
